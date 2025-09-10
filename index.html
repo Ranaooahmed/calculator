@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    .calculator {
+      
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 280px;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      background: #fafafa;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    button {
+      padding: 18px;
+      font-size: 20px;
+      font-weight: bold;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: #f0f0f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #e0e0e0;
+    }
+    .operator {
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      padding: 0;
+    }
+    .equal {
+      grid-column: span 4;
+      height: 60px;
+      font-size: 24px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">/</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">*</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="operator">-</button>
+      <button>0</button>
+      <button>.</button>
+      <button>C</button>
+      <button class="operator">+</button>
+      <button class="equal">=</button>
+    </div>
+  </div>
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.innerText === 'C') {
+          display.value = '';
+        } else if (btn.innerText === '=') {
+          try {
+            display.value = eval(display.value);
+          } catch {
+            display.value = 'error';
+          }
+        } else {
+          display.value += btn.innerText;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
